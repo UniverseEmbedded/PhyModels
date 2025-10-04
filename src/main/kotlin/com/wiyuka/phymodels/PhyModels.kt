@@ -83,6 +83,7 @@ class PhyModels : JavaPlugin() {
         saveConfig()
 
         logger.info("")
+
         logger.info("======= Physics world Initialize Start =======")
         loadBulletNativeLibrary()
         PhysicsTickManager.setup(this)
@@ -96,6 +97,7 @@ class PhyModels : JavaPlugin() {
         logger.info("======= Model Load Finish =======")
 
         logger.info("")
+
         getCommand("addmodel")?.setExecutor(AddModel(this))
         getCommand("generatemodel")?.setExecutor(GenerateModel())
         getCommand("addscript")?.setExecutor(AddScript())
@@ -107,6 +109,7 @@ class PhyModels : JavaPlugin() {
         getCommand("cloth")?.setExecutor(ClothCommand())
 
         registerBukkitListeners(this)
+        com.wiyuka.phymodels.physics.listener.ticklistener.FrustumCulling.enable(this)
     }
 
     fun loadBulletNativeLibrary() {
